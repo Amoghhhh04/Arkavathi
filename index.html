@@ -1,0 +1,1372 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Arkavathi Hospital | Medicine, Practiced With Quiet Precision</title>
+    <meta name="description" content="Arkavathi Hospital, Bengaluru. Est. 2012. NABH Accredited multi-speciality hospital offering Cardiology, Orthopaedics, Obstetrics & Gynaecology, Neurology, Paediatrics, and 24/7 Trauma Care.">
+
+    <!-- Google Fonts: Instrument Serif, Plus Jakarta Sans & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Custom Tailwind Design System -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Instrument Serif"', 'Georgia', 'serif'],
+                        sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    colors: {
+                        ivory: '#F9F8F6',
+                        obsidian: '#0F1715',
+                        sage: '#5A6562',
+                        botanical: {
+                            DEFAULT: '#0D4A42',
+                            deep: '#08322C',
+                            light: '#E9F1EF',
+                        },
+                        champagne: {
+                            DEFAULT: '#C8A97E',
+                            light: '#F4EDE2',
+                        },
+                        emergency: '#C0392B',
+                    },
+                    boxShadow: {
+                        'editorial': '0 24px 64px -16px rgba(15, 23, 21, 0.08)',
+                        'float': '0 16px 40px -8px rgba(13, 74, 66, 0.14)',
+                        'pill': '0 8px 32px rgba(15, 23, 21, 0.06)',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #F9F8F6;
+            color: #0F1715;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Subtle editorial paper grain overlay */
+        .grain-bg::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 50;
+            opacity: 0.025;
+            background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        }
+
+        /* Ambient architectural mesh for hero */
+        .hero-ambient {
+            background:
+                radial-gradient(ellipse 65% 55% at 15% 10%, rgba(13, 74, 66, 0.06) 0%, transparent 60%),
+                radial-gradient(ellipse 50% 45% at 88% 20%, rgba(200, 169, 126, 0.11) 0%, transparent 55%),
+                #F9F8F6;
+        }
+
+        /* Floating Glass Pill Navbar */
+        .glass-pill {
+            background: rgba(255, 255, 255, 0.80);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(214, 211, 209, 0.75);
+        }
+
+        /* Continuous Trust Marquee */
+        @keyframes marquee-scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .marquee-track {
+            display: flex;
+            width: max-content;
+            animation: marquee-scroll 34s linear infinite;
+        }
+        .marquee-wrap:hover .marquee-track {
+            animation-play-state: paused;
+        }
+
+        /* Soft pulse for live indicators */
+        @keyframes live-pulse {
+            0%, 100% { transform: scale(1); opacity: 0.9; }
+            50% { transform: scale(2.1); opacity: 0; }
+        }
+        .live-dot::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 9999px;
+            background-color: currentColor;
+            animation: live-pulse 2.2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+
+        /* Editorial Scroll Reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(22px);
+            transition: opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1), transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Hide scrollbars cleanly */
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Slide-over drawer transitions */
+        .drawer-panel {
+            transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .drawer-overlay {
+            transition: opacity 0.28s ease;
+        }
+    </style>
+</head>
+<body class="font-sans grain-bg selection:bg-botanical selection:text-white pb-24 md:pb-0">
+
+    <!-- ==========================================
+         FLOATING GLASSMORPHIC PILL NAVIGATION
+         ========================================== -->
+    <div id="nav-wrapper" class="fixed top-4 left-0 right-0 z-40 px-4 sm:px-6 transition-all duration-300">
+        <header id="nav-pill" class="max-w-6xl mx-auto glass-pill rounded-full px-4 sm:px-6 h-16 flex items-center justify-between shadow-pill transition-all duration-300">
+            
+            <!-- Geometric Arkavathi Emblem + Brand -->
+            <a href="#" class="flex items-center gap-2.5 group focus:outline-none shrink-0">
+                <div class="w-9 h-9 rounded-full bg-botanical flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform duration-300">
+                    <svg class="w-5 h-5 text-white" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <circle cx="14" cy="14" r="10.5" stroke="#C8A97E" stroke-width="1.4" stroke-opacity="0.85"/>
+                        <path d="M14 7.5V20.5M7.5 14H20.5" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+                        <path d="M6.5 16.5C9.5 13.5 12.5 19.5 15.5 14.5C18.5 9.5 21 15 22.5 13" stroke="#C8A97E" stroke-width="1.5" stroke-linecap="round"/>
+                    </svg>
+                </div>
+                <div class="leading-none">
+                    <span class="font-serif text-xl sm:text-2xl tracking-tight text-obsidian block">Arkavathi</span>
+                </div>
+            </a>
+
+            <!-- Minimal Editorial Links (Desktop) -->
+            <nav class="hidden lg:flex items-center gap-7 text-[13px] font-medium text-sage">
+                <a href="#specialties" class="hover:text-obsidian transition-colors">Specialties</a>
+                <a href="#standard" class="hover:text-obsidian transition-colors">The Standard</a>
+                <a href="#physicians" class="hover:text-obsidian transition-colors">Physicians</a>
+                <a href="#packages" class="hover:text-obsidian transition-colors">Packages</a>
+                <a href="#stories" class="hover:text-obsidian transition-colors">Stories</a>
+                <a href="#visit" class="hover:text-obsidian transition-colors">Visit</a>
+            </nav>
+
+            <!-- Right Actions: 24/7 Emergency + Dark Pill Book Visit -->
+            <div class="flex items-center gap-2 sm:gap-2.5">
+                <button onclick="openEmergencyDrawer()" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emergency/10 text-emergency border border-emergency/20 hover:bg-emergency hover:text-white transition-all duration-200 text-xs font-semibold">
+                    <span class="relative flex h-2 w-2 text-emergency">
+                        <span class="live-dot absolute inline-flex h-full w-full rounded-full bg-current"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-current"></span>
+                    </span>
+                    <span class="hidden sm:inline">24/7 Emergency</span>
+                    <span class="sm:hidden">SOS</span>
+                </button>
+
+                <button onclick="openBookingModal()" class="px-4 sm:px-5 py-2 rounded-full bg-obsidian text-white text-xs sm:text-[13px] font-medium hover:bg-botanical transition-colors duration-200 flex items-center gap-1.5 shadow-sm">
+                    <span>Book Visit</span>
+                    <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                </button>
+
+                <!-- Mobile Hamburger -->
+                <button id="mobile-menu-btn" aria-label="Toggle Menu" class="lg:hidden p-2 rounded-full text-obsidian hover:bg-stone-200/60 transition-colors">
+                    <i data-lucide="menu" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </header>
+
+        <!-- Mobile Dropdown Sheet -->
+        <div id="mobile-menu" class="hidden lg:hidden max-w-6xl mx-auto mt-2 glass-pill rounded-3xl p-4 shadow-editorial">
+            <div class="grid grid-cols-2 gap-1 text-sm font-medium text-obsidian">
+                <a href="#specialties" class="mobile-nav-link px-4 py-3 rounded-2xl hover:bg-stone-200/50 transition-colors">Specialties</a>
+                <a href="#standard" class="mobile-nav-link px-4 py-3 rounded-2xl hover:bg-stone-200/50 transition-colors">The Standard</a>
+                <a href="#physicians" class="mobile-nav-link px-4 py-3 rounded-2xl hover:bg-stone-200/50 transition-colors">Physicians</a>
+                <a href="#packages" class="mobile-nav-link px-4 py-3 rounded-2xl hover:bg-stone-200/50 transition-colors">Packages</a>
+                <a href="#stories" class="mobile-nav-link px-4 py-3 rounded-2xl hover:bg-stone-200/50 transition-colors">Stories</a>
+                <a href="#visit" class="mobile-nav-link px-4 py-3 rounded-2xl hover:bg-stone-200/50 transition-colors">Visit</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         1. EDITORIAL SPLIT HERO
+         ========================================== -->
+    <section class="hero-ambient pt-28 pb-16 lg:pt-36 lg:pb-24 border-b border-stone-200/80">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+            <div class="grid lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+
+                <!-- Left Editorial Column -->
+                <div class="lg:col-span-6 space-y-8">
+                    <!-- Eyebrow Badge -->
+                    <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white border border-stone-200/80 shadow-xs">
+                        <span class="w-1.5 h-1.5 rounded-full bg-champagne"></span>
+                        <span class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.16em] text-sage font-medium">
+                            Bengaluru • Est. 2012 • NABH Accredited
+                        </span>
+                    </div>
+
+                    <!-- Monumental Instrument Serif Headline -->
+                    <h1 class="font-serif text-[3.3rem] sm:text-[4.4rem] lg:text-[5.25rem] leading-[0.98] tracking-[-0.02em] text-obsidian">
+                        Medicine, practiced<br>
+                        with <em class="italic text-botanical">quiet precision.</em>
+                    </h1>
+
+                    <!-- Concise Lead Paragraph -->
+                    <p class="text-[15px] sm:text-[17px] text-sage leading-relaxed max-w-xl">
+                        Arkavathi Hospital unites architectural calm with tertiary clinical mastery. Evidence-based diagnostics, seasoned specialists, and deeply human nursing care under one serene roof in Bengaluru.
+                    </p>
+
+                    <!-- CTAs -->
+                    <div class="flex flex-wrap items-center gap-5 pt-1">
+                        <button onclick="openBookingModal()" class="px-7 py-3.5 rounded-full bg-obsidian text-white text-sm font-medium hover:bg-botanical transition-all duration-200 shadow-float flex items-center gap-2.5">
+                            <span>Schedule Consultation</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </button>
+                        <a href="#specialties" class="text-sm font-medium text-obsidian border-b border-obsidian/40 hover:border-botanical hover:text-botanical pb-0.5 transition-colors">
+                            Explore Departments
+                        </a>
+                    </div>
+
+                    <!-- Clean Micro-Metrics Strip -->
+                    <div class="pt-8 border-t border-stone-200/80 grid grid-cols-3 gap-4 sm:gap-8 max-w-lg">
+                        <div>
+                            <div class="font-serif text-3xl sm:text-4xl text-obsidian leading-none">120+</div>
+                            <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-sage mt-2">Inpatient Beds</div>
+                        </div>
+                        <div class="border-l border-stone-200/80 pl-4 sm:pl-8">
+                            <div class="font-serif text-3xl sm:text-4xl text-obsidian leading-none">45+</div>
+                            <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-sage mt-2">Specialists</div>
+                        </div>
+                        <div class="border-l border-stone-200/80 pl-4 sm:pl-8">
+                            <div class="font-serif text-3xl sm:text-4xl text-obsidian leading-none">24/7</div>
+                            <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-sage mt-2">Trauma Care</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Asymmetric Architectural Photo Frame -->
+                <div class="lg:col-span-6 relative">
+                    <div class="relative rounded-[2.25rem] overflow-hidden bg-gradient-to-br from-botanical-deep via-botanical to-[#176359] p-1 border border-stone-200/80 shadow-editorial">
+                        <div class="relative rounded-[2rem] overflow-hidden aspect-[4/5] sm:aspect-[5/4] lg:aspect-[4/4.6] bg-botanical-deep">
+                            <img 
+                                src="https://images.unsplash.com/photo-1631217868264-e5b90bb7e133?auto=format&fit=crop&w=1100&q=85" 
+                                onerror="this.style.display='none'"
+                                alt="Serene modern architectural clinic interior at Arkavathi Hospital"
+                                class="w-full h-full object-cover opacity-90 hover:scale-[1.03] transition-transform duration-1000 ease-out">
+                            <div class="absolute inset-0 bg-gradient-to-t from-obsidian/55 via-transparent to-obsidian/10 pointer-events-none"></div>
+                        </div>
+                    </div>
+
+                    <!-- Floating Glass Card 1: Next Available OPD -->
+                    <div class="glass-pill rounded-2xl px-4 py-3.5 shadow-float absolute top-6 -left-2 sm:-left-6 flex items-center gap-3 max-w-[245px]">
+                        <span class="relative flex h-2.5 w-2.5 text-emerald-600 shrink-0">
+                            <span class="live-dot absolute inline-flex h-full w-full rounded-full bg-current"></span>
+                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-current"></span>
+                        </span>
+                        <div>
+                            <div class="font-mono text-[10px] uppercase tracking-[0.12em] text-sage">Next Available OPD</div>
+                            <div class="text-sm font-semibold text-obsidian mt-0.5">Today, 4:30 PM</div>
+                        </div>
+                    </div>
+
+                    <!-- Floating Glass Card 2: Emergency Helpline -->
+                    <button onclick="openEmergencyDrawer()" class="glass-pill rounded-2xl px-4 py-3.5 shadow-float absolute bottom-6 -right-2 sm:-right-6 flex items-center gap-3 text-left hover:scale-[1.02] transition-transform">
+                        <span class="relative flex h-2.5 w-2.5 text-emergency shrink-0">
+                            <span class="live-dot absolute inline-flex h-full w-full rounded-full bg-current"></span>
+                            <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-current"></span>
+                        </span>
+                        <div>
+                            <div class="font-mono text-[10px] uppercase tracking-[0.12em] text-sage">Emergency Helpline</div>
+                            <div class="font-mono text-sm font-semibold text-obsidian mt-0.5">080-2345-6789</div>
+                        </div>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         2. CONTINUOUS TRUST MARQUEE
+         ========================================== -->
+    <div class="bg-white border-b border-stone-200/80 py-4 overflow-hidden marquee-wrap">
+        <div class="marquee-track flex items-center gap-10 font-mono text-[11px] uppercase tracking-[0.18em] text-sage">
+            <!-- Set 1 -->
+            <span class="flex items-center gap-10">
+                <span>NABH Accredited</span><span class="text-champagne">•</span>
+                <span>24/7 Emergency & Trauma</span><span class="text-champagne">•</span>
+                <span>Cashless Insurance Desk</span><span class="text-champagne">•</span>
+                <span>Modular Laminar OTs</span><span class="text-champagne">•</span>
+                <span>NABL Diagnostics</span><span class="text-champagne">•</span>
+                <span>Dedicated ICU & NICU</span><span class="text-champagne">•</span>
+            </span>
+            <!-- Set 2 (Seamless Loop) -->
+            <span class="flex items-center gap-10" aria-hidden="true">
+                <span>NABH Accredited</span><span class="text-champagne">•</span>
+                <span>24/7 Emergency & Trauma</span><span class="text-champagne">•</span>
+                <span>Cashless Insurance Desk</span><span class="text-champagne">•</span>
+                <span>Modular Laminar OTs</span><span class="text-champagne">•</span>
+                <span>NABL Diagnostics</span><span class="text-champagne">•</span>
+                <span>Dedicated ICU & NICU</span><span class="text-champagne">•</span>
+            </span>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         3. INTERACTIVE SPECIALTIES BENTO GRID (01)
+         ========================================== -->
+    <section id="specialties" class="py-20 lg:py-28 border-b border-stone-200/80">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+            
+            <!-- Section Header -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal">
+                <div>
+                    <div class="font-mono text-[11px] uppercase tracking-[0.18em] text-botanical mb-3">01 / Centers of Excellence</div>
+                    <h2 class="font-serif text-4xl sm:text-5xl text-obsidian leading-[1.05]">
+                        Specialized care, <em class="italic">deeply integrated.</em>
+                    </h2>
+                </div>
+                <p class="text-sm sm:text-[15px] text-sage max-w-md leading-relaxed">
+                    Select any department below to inspect clinical capabilities, key procedures, lead consultant, and OPD timings.
+                </p>
+            </div>
+
+            <!-- Asymmetric Modern Bento Grid -->
+            <div id="specialties-bento" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5 reveal">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         4. SIGNATURE EXPERIENCE (02 / STICKY SPLIT)
+         ========================================== -->
+    <section id="standard" class="py-20 lg:py-28 bg-white border-b border-stone-200/80">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+            <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+                
+                <!-- Sticky Left Editorial Title -->
+                <div class="lg:col-span-5 lg:sticky lg:top-28 space-y-6 reveal">
+                    <div class="font-mono text-[11px] uppercase tracking-[0.18em] text-botanical">02 / The Arkavathi Standard</div>
+                    <h2 class="font-serif text-4xl sm:text-5xl text-obsidian leading-[1.04]">
+                        Built for clarity,<br>
+                        calm, and <em class="italic text-botanical">clinical trust.</em>
+                    </h2>
+                    <p class="text-[15px] text-sage leading-relaxed max-w-md">
+                        Hospital environments shouldn’t feel intimidating or opaque. Every corridor, diagnostic protocol, and billing conversation at Arkavathi is intentionally designed around patient dignity.
+                    </p>
+                    <div class="pt-4">
+                        <div class="inline-flex items-center gap-3 px-4 py-2.5 rounded-2xl bg-ivory border border-stone-200/80">
+                            <span class="w-2 h-2 rounded-full bg-champagne"></span>
+                            <span class="font-mono text-[11px] uppercase tracking-[0.12em] text-obsidian">98.4% Patient Satisfaction Index</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Scrolling Right Architectural Feature Blocks -->
+                <div class="lg:col-span-7 divide-y divide-stone-200/80 border-t border-b border-stone-200/80">
+                    
+                    <article class="py-9 sm:py-11 flex gap-6 sm:gap-8 reveal group">
+                        <div class="font-mono text-xs text-champagne font-semibold pt-1.5 shrink-0">01</div>
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-3">
+                                <i data-lucide="scan-line" class="w-5 h-5 text-botanical"></i>
+                                <h3 class="font-serif text-2xl sm:text-3xl text-obsidian">Precision Diagnostics</h3>
+                            </div>
+                            <p class="text-[15px] text-sage leading-relaxed max-w-xl">
+                                NABL-accredited pathology labs paired with high-resolution digital radiology, 1.5T MRI, and low-dose CT suites for rapid, accurate diagnosis—eliminating unnecessary delays before treatment begins.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="py-9 sm:py-11 flex gap-6 sm:gap-8 reveal group">
+                        <div class="font-mono text-xs text-champagne font-semibold pt-1.5 shrink-0">02</div>
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-3">
+                                <i data-lucide="heart-handshake" class="w-5 h-5 text-botanical"></i>
+                                <h3 class="font-serif text-2xl sm:text-3xl text-obsidian">Compassionate Nursing</h3>
+                            </div>
+                            <p class="text-[15px] text-sage leading-relaxed max-w-xl">
+                                Maintaining strict nurse-to-patient ratios across general wards, private suites, and ICUs ensures every recovery is supported by attentive, empathetic professionals who know your care plan intimately.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="py-9 sm:py-11 flex gap-6 sm:gap-8 reveal group">
+                        <div class="font-mono text-xs text-champagne font-semibold pt-1.5 shrink-0">03</div>
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-3">
+                                <i data-lucide="receipt" class="w-5 h-5 text-botanical"></i>
+                                <h3 class="font-serif text-2xl sm:text-3xl text-obsidian">Transparent Billing</h3>
+                            </div>
+                            <p class="text-[15px] text-sage leading-relaxed max-w-xl">
+                                Upfront surgical estimates, itemized care statements, and a dedicated Cashless Insurance & TPA desk that coordinates directly with major insurers so families can focus entirely on healing.
+                            </p>
+                        </div>
+                    </article>
+
+                    <article class="py-9 sm:py-11 flex gap-6 sm:gap-8 reveal group">
+                        <div class="font-mono text-xs text-champagne font-semibold pt-1.5 shrink-0">04</div>
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-3">
+                                <i data-lucide="activity" class="w-5 h-5 text-botanical"></i>
+                                <h3 class="font-serif text-2xl sm:text-3xl text-obsidian">Rapid Emergency Response</h3>
+                            </div>
+                            <p class="text-[15px] text-sage leading-relaxed max-w-xl">
+                                Round-the-clock ACLS ambulance dispatch, dedicated triage bays, and on-site trauma specialists ensure critical stroke, cardiac, and orthopaedic cases receive life-saving intervention within minutes.
+                            </p>
+                        </div>
+                    </article>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         5. CURATED PHYSICIANS DIRECTORY (03)
+         ========================================== -->
+    <section id="physicians" class="py-20 lg:py-28 border-b border-stone-200/80">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+            
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 reveal">
+                <div>
+                    <div class="font-mono text-[11px] uppercase tracking-[0.18em] text-botanical mb-3">03 / Medical Faculty</div>
+                    <h2 class="font-serif text-4xl sm:text-5xl text-obsidian leading-[1.05]">
+                        Physicians of <em class="italic">distinction.</em>
+                    </h2>
+                </div>
+                <p class="text-sm sm:text-[15px] text-sage max-w-md">
+                    Filter by specialty to view OPD hours and reserve your consultation slot directly.
+                </p>
+            </div>
+
+            <!-- Filterable Horizontal Pill Tabs -->
+            <div id="physician-filters" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-3 mb-10 reveal">
+                <!-- Populated dynamically via JS -->
+            </div>
+
+            <!-- Editorial Portrait-Style Physician Cards -->
+            <div id="physicians-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 reveal">
+                <!-- Populated dynamically via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         6. PREVENTIVE HEALTH SUITES (04)
+         ========================================== -->
+    <section id="packages" class="py-20 lg:py-28 bg-white border-b border-stone-200/80">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+            
+            <div class="text-center max-w-2xl mx-auto mb-16 reveal">
+                <div class="font-mono text-[11px] uppercase tracking-[0.18em] text-botanical mb-3">04 / Wellness & Diagnostics</div>
+                <h2 class="font-serif text-4xl sm:text-5xl text-obsidian leading-[1.05]">
+                    Preventive Health <em class="italic">Suites.</em>
+                </h2>
+                <p class="text-sm sm:text-[15px] text-sage mt-4">
+                    Curated diagnostic panels designed for early clarity, completed in a calm, dedicated wellness wing.
+                </p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6 items-stretch reveal">
+                
+                <!-- Suite 1: Essential Wellness -->
+                <div class="bg-ivory rounded-[2rem] p-8 border border-stone-200/80 flex flex-col justify-between hover:border-botanical/30 transition-colors">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-sage">Suite 01</span>
+                            <span class="font-mono text-[10px] uppercase tracking-[0.12em] px-2.5 py-1 rounded-full bg-white border border-stone-200/80 text-sage">Same-Day Report</span>
+                        </div>
+                        <h3 class="font-serif text-3xl text-obsidian">Essential Wellness Check</h3>
+                        <div class="mt-4 flex items-baseline gap-1.5">
+                            <span class="font-serif text-4xl text-obsidian">₹2,499</span>
+                            <span class="font-mono text-[11px] text-sage">/ person</span>
+                        </div>
+                        <ul class="mt-7 space-y-3 text-sm text-sage border-t border-stone-200/80 pt-6">
+                            <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-botanical shrink-0 mt-0.5"></i> Complete Blood Count (CBC) & ESR</li>
+                            <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-botanical shrink-0 mt-0.5"></i> Fasting Blood Sugar & HbA1c</li>
+                            <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-botanical shrink-0 mt-0.5"></i> Lipid Profile & Thyroid (TSH)</li>
+                            <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-botanical shrink-0 mt-0.5"></i> Liver & Kidney Function Screen</li>
+                            <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-botanical shrink-0 mt-0.5"></i> Physician Review Consultation</li>
+                        </ul>
+                    </div>
+                    <button onclick="openBookingModal('Health Package', 'Essential Wellness Check (₹2,499)')" class="mt-8 w-full py-3.5 rounded-full bg-white border border-obsidian/20 text-obsidian text-sm font-medium hover:bg-obsidian hover:text-white transition-colors">
+                        Book Package
+                    </button>
+                </div>
+
+                <!-- Suite 2: Executive Cardiac (Highlighted Botanical Teal) -->
+                <div class="bg-botanical text-white rounded-[2rem] p-8 shadow-editorial flex flex-col justify-between relative md:-translate-y-3 border border-botanical-deep">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-champagne">Recommended</span>
+                            <span class="font-mono text-[10px] uppercase tracking-[0.12em] px-2.5 py-1 rounded-full bg-champagne/20 text-champagne border border-champagne/30">Priority Track</span>
+                        </div>
+                        <h3 class="font-serif text-3xl text-white">Executive Cardiac Profile</h3>
+                        <div class="mt-4 flex items-baseline gap-1.5">
+                            <span class="font-serif text-4xl text-white">₹5,999</span>
+                            <span class="font-mono text-[11px] text-white/70">/ person</span>
+                        </div>
+                        <ul class="mt-7 space-y-3 text-sm text-white/85 border-t border-white/15 pt-6">
+                            <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-champagne shrink-0 mt-0.5"></i> All Essential Wellness Diagnostics</li>
+                            <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-champagne shrink-0 mt-0.5"></i> 2D Echocardiography & Doppler</li>
+                            <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-champagne shrink-0 mt-0.5"></i> Treadmill Test (TMT) & 12-Lead ECG</li>
+                            <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-champagne shrink-0 mt-0.5"></i> Hs-CRP, ApoA1 / ApoB Cardiac Markers</li>
+                            <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-champagne shrink-0 mt-0.5"></i> Digital Chest X-Ray & Abdomen Scan</li>
+                            <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-champagne shrink-0 mt-0.5"></i> Senior Cardiologist Consultation</li>
+                        </ul>
+                    </div>
+                    <button onclick="openBookingModal('Cardiology & Heart Care', 'Executive Cardiac Profile (₹5,999)')" class="mt-8 w-full py-3.5 rounded-full bg-champagne text-obsidian text-sm font-semibold hover:bg-champagne-light transition-colors">
+                        Book Package
+                    </button>
+                </div>
+
+                <!-- Suite 3: Comprehensive Senior Care -->
+                <div class="bg-ivory rounded-[2rem] p-8 border border-stone-200/80 flex flex-col justify-between hover:border-botanical/30 transition-colors">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-sage">Suite 03</span>
+                            <span class="font-mono text-[10px] uppercase tracking-[0.12em] px-2.5 py-1 rounded-full bg-white border border-stone-200/80 text-sage">24h Turnaround</span>
+                        </div>
+                        <h3 class="font-serif text-3xl text-obsidian">Comprehensive Senior Care</h3>
+                        <div class="mt-4 flex items-baseline gap-1.5">
+                            <span class="font-serif text-4xl text-obsidian">₹4,799</span>
+                            <span class="font-mono text-[11px] text-sage">/ person</span>
+                        </div>
+                        <ul class="mt-7 space-y-3 text-sm text-sage border-t border-stone-200/80 pt-6">
+                            <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-botanical shrink-0 mt-0.5"></i> Complete Metabolic & Lipid Panel</li>
+                            <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-botanical shrink-0 mt-0.5"></i> Bone Density, Calcium & Vitamin D/B12</li>
+                            <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-botanical shrink-0 mt-0.5"></i> ECG, Pulmonary Function & Chest X-Ray</li>
+                            <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-botanical shrink-0 mt-0.5"></i> Renal Ultrasound & Electrolytes</li>
+                            <li class="flex items-start gap-2.5"><i data-lucide="check" class="w-4 h-4 text-botanical shrink-0 mt-0.5"></i> Geriatric & Dietician Counselling</li>
+                        </ul>
+                    </div>
+                    <button onclick="openBookingModal('Health Package', 'Comprehensive Senior Care (₹4,799)')" class="mt-8 w-full py-3.5 rounded-full bg-white border border-obsidian/20 text-obsidian text-sm font-medium hover:bg-obsidian hover:text-white transition-colors">
+                        Book Package
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         7. PATIENT VOICES (05 / STORIES OF CARE)
+         ========================================== -->
+    <section id="stories" class="py-20 lg:py-28 border-b border-stone-200/80">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+            
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14 reveal">
+                <div>
+                    <div class="font-mono text-[11px] uppercase tracking-[0.18em] text-botanical mb-3">05 / Stories of Care</div>
+                    <h2 class="font-serif text-4xl sm:text-5xl text-obsidian leading-[1.05]">
+                        Patient <em class="italic">voices.</em>
+                    </h2>
+                </div>
+                <div class="flex items-center gap-3 px-4 py-2 rounded-full bg-white border border-stone-200/80">
+                    <span class="font-mono text-xs font-semibold text-obsidian">4.9 / 5.0</span>
+                    <div class="flex text-champagne gap-0.5">
+                        <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                        <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                        <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                        <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                        <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                    </div>
+                    <span class="font-mono text-[10px] uppercase tracking-[0.12em] text-sage">Verified Reviews</span>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6 reveal">
+                <figure class="bg-white rounded-[2rem] p-8 border border-stone-200/80 flex flex-col justify-between space-y-6">
+                    <div class="space-y-4">
+                        <div class="flex text-champagne gap-0.5">
+                            <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i><i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i><i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i><i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i><i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                        </div>
+                        <blockquote class="font-serif text-[1.4rem] leading-snug text-obsidian">
+                            “Dr. Kulkarni explained my father’s angiogram with remarkable calm. The ICU nurses felt like family throughout his recovery.”
+                        </blockquote>
+                    </div>
+                    <figcaption class="pt-5 border-t border-stone-200/80 flex items-center justify-between">
+                        <div>
+                            <div class="text-sm font-semibold text-obsidian">Srinivas Murthy</div>
+                            <div class="font-mono text-[10px] uppercase tracking-[0.12em] text-sage mt-0.5">Cardiology</div>
+                        </div>
+                        <i data-lucide="badge-check" class="w-4 h-4 text-botanical"></i>
+                    </figcaption>
+                </figure>
+
+                <figure class="bg-white rounded-[2rem] p-8 border border-stone-200/80 flex flex-col justify-between space-y-6">
+                    <div class="space-y-4">
+                        <div class="flex text-champagne gap-0.5">
+                            <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i><i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i><i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i><i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i><i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                        </div>
+                        <blockquote class="font-serif text-[1.4rem] leading-snug text-obsidian">
+                            “The maternity suites are serene and spotless. Dr. Ananya Deshmukh guided our delivery with extraordinary warmth and precision.”
+                        </blockquote>
+                    </div>
+                    <figcaption class="pt-5 border-t border-stone-200/80 flex items-center justify-between">
+                        <div>
+                            <div class="text-sm font-semibold text-obsidian">Priya & Arvind Rao</div>
+                            <div class="font-mono text-[10px] uppercase tracking-[0.12em] text-sage mt-0.5">Obstetrics & NICU</div>
+                        </div>
+                        <i data-lucide="badge-check" class="w-4 h-4 text-botanical"></i>
+                    </figcaption>
+                </figure>
+
+                <figure class="bg-white rounded-[2rem] p-8 border border-stone-200/80 flex flex-col justify-between space-y-6">
+                    <div class="space-y-4">
+                        <div class="flex text-champagne gap-0.5">
+                            <i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i><i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i><i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i><i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i><i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i>
+                        </div>
+                        <blockquote class="font-serif text-[1.4rem] leading-snug text-obsidian">
+                            “Transparent billing, seamless cashless approval, and Dr. Vikramaditya had my mother walking comfortably two days after knee replacement.”
+                        </blockquote>
+                    </div>
+                    <figcaption class="pt-5 border-t border-stone-200/80 flex items-center justify-between">
+                        <div>
+                            <div class="text-sm font-semibold text-obsidian">Nandini Hegde</div>
+                            <div class="font-mono text-[10px] uppercase tracking-[0.12em] text-sage mt-0.5">Orthopaedics</div>
+                        </div>
+                        <i data-lucide="badge-check" class="w-4 h-4 text-botanical"></i>
+                    </figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         8. VISIT & ARCHITECTURAL FOOTER
+         ========================================== -->
+    <footer id="visit" class="bg-obsidian text-white pt-20 pb-12">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 lg:px-10">
+            
+            <div class="grid lg:grid-cols-12 gap-12 pb-16 border-b border-white/10">
+                
+                <!-- Left Column: Hospital Contact Info -->
+                <div class="lg:col-span-6 space-y-8">
+                    <div>
+                        <div class="font-mono text-[11px] uppercase tracking-[0.18em] text-champagne mb-3">Visit Arkavathi</div>
+                        <h2 class="font-serif text-4xl sm:text-5xl text-white leading-[1.05]">
+                            Here whenever you <em class="italic text-champagne">need us.</em>
+                        </h2>
+                    </div>
+
+                    <div class="grid sm:grid-cols-2 gap-6 text-sm">
+                        <div class="space-y-1.5">
+                            <div class="font-mono text-[10px] uppercase tracking-[0.16em] text-white/50">Address</div>
+                            <p class="text-white/85 leading-relaxed">
+                                No. 42, Arkavathi Avenue,<br>
+                                West of Chord Road, Rajajinagar,<br>
+                                Bengaluru, Karnataka 560010
+                            </p>
+                        </div>
+
+                        <div class="space-y-1.5">
+                            <div class="font-mono text-[10px] uppercase tracking-[0.16em] text-white/50">Visiting Hours</div>
+                            <p class="text-white/85 leading-relaxed">
+                                Emergency & Trauma: 24 / 7<br>
+                                OPD: Mon–Sat, 8:00 AM – 8:00 PM<br>
+                                Inpatient Visitors: 11 AM–1 PM, 5–7 PM
+                            </p>
+                        </div>
+
+                        <div class="space-y-1.5">
+                            <div class="font-mono text-[10px] uppercase tracking-[0.16em] text-white/50">Phone Lines</div>
+                            <div class="flex flex-col gap-1 font-mono text-sm">
+                                <a href="tel:08023456789" class="text-champagne hover:underline">Emergency: 080-2345-6789</a>
+                                <a href="tel:08023456790" class="text-white/85 hover:text-white">OPD Desk: 080-2345-6790</a>
+                            </div>
+                        </div>
+
+                        <div class="space-y-1.5">
+                            <div class="font-mono text-[10px] uppercase tracking-[0.16em] text-white/50">Email</div>
+                            <a href="mailto:care@arkavathihospital.in" class="text-white/85 hover:text-champagne transition-colors">care@arkavathihospital.in</a>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-3 pt-2">
+                        <a href="https://maps.google.com/?q=Rajajinagar+Bengaluru" target="_blank" rel="noopener noreferrer" class="px-6 py-3 rounded-full bg-white text-obsidian text-sm font-medium hover:bg-champagne transition-colors inline-flex items-center gap-2">
+                            <i data-lucide="navigation" class="w-4 h-4"></i>
+                            Get Directions
+                        </a>
+                        <a href="tel:08023456789" class="px-6 py-3 rounded-full bg-white/10 text-white border border-white/15 text-sm font-medium hover:bg-emergency hover:border-emergency transition-colors inline-flex items-center gap-2">
+                            <i data-lucide="phone-call" class="w-4 h-4"></i>
+                            Call 24/7 Helpline
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Column: Stylized Architectural SVG Map Preview -->
+                <div class="lg:col-span-6">
+                    <div class="relative rounded-[2rem] overflow-hidden bg-[#14201D] border border-white/10 p-6 sm:p-8 h-full min-h-[300px] flex flex-col justify-between">
+                        <!-- Minimalist SVG Street Grid -->
+                        <svg class="absolute inset-0 w-full h-full opacity-25 pointer-events-none" viewBox="0 0 500 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M0 70H500M0 155H500M0 240H500" stroke="#C8A97E" stroke-width="1"/>
+                            <path d="M90 0V320M220 0V320M360 0V320" stroke="#C8A97E" stroke-width="1"/>
+                            <path d="M-20 260C110 210 190 120 310 100C400 85 460 50 530 10" stroke="#0D4A42" stroke-width="16"/>
+                            <path d="M-20 260C110 210 190 120 310 100C400 85 460 50 530 10" stroke="#C8A97E" stroke-width="1.5" stroke-dasharray="6 6"/>
+                        </svg>
+
+                        <div class="relative z-10 flex items-center justify-between">
+                            <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-champagne px-3 py-1 rounded-full bg-white/5 border border-white/10">12.9915° N, 77.5522° E</span>
+                            <span class="font-mono text-[10px] uppercase tracking-[0.16em] text-white/60">Bengaluru, IN</span>
+                        </div>
+
+                        <!-- Animated Pin Marker -->
+                        <div class="relative z-10 my-8 flex flex-col items-center justify-center">
+                            <div class="w-12 h-12 rounded-full bg-champagne/20 flex items-center justify-center">
+                                <div class="w-5 h-5 rounded-full bg-champagne border-4 border-obsidian shadow-lg"></div>
+                            </div>
+                            <div class="mt-3 px-4 py-1.5 rounded-full bg-obsidian/90 border border-white/15 font-serif text-lg text-white">
+                                Arkavathi Hospital
+                            </div>
+                        </div>
+
+                        <div class="relative z-10 flex items-center justify-between pt-4 border-t border-white/10 text-xs text-white/70">
+                            <span>Valet & Wheelchair Access Available</span>
+                            <a href="https://maps.google.com/?q=Rajajinagar+Bengaluru" target="_blank" rel="noopener noreferrer" class="text-champagne hover:underline flex items-center gap-1 font-medium">
+                                Open Maps <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Copyright Line -->
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-white/50">
+                <div class="flex items-center gap-2.5">
+                    <span class="font-serif text-lg text-white">Arkavathi</span>
+                    <span>•</span>
+                    <span>© <span id="year"></span> Arkavathi Hospital, Bengaluru. All rights reserved.</span>
+                </div>
+                <div class="font-mono text-[10px] uppercase tracking-[0.14em]">
+                    NABH Accredited • Est. 2012
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==========================================
+         MOBILE STICKY BOTTOM GLASS DOCK (md:hidden)
+         ========================================== -->
+    <div class="md:hidden fixed bottom-3 left-3 right-3 z-40 glass-pill rounded-full p-1.5 flex items-center justify-between gap-1.5 shadow-editorial">
+        <a href="tel:08023456790" class="flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-full text-obsidian text-xs font-medium hover:bg-stone-200/60 transition-colors">
+            <i data-lucide="phone" class="w-3.5 h-3.5"></i>
+            Call
+        </a>
+        <button onclick="openEmergencyDrawer()" class="flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-full bg-emergency/10 text-emergency text-xs font-semibold">
+            <span class="w-1.5 h-1.5 rounded-full bg-emergency"></span>
+            Emergency
+        </button>
+        <button onclick="openBookingModal()" class="flex-[1.2] flex items-center justify-center gap-1.5 py-2.5 rounded-full bg-obsidian text-white text-xs font-medium shadow-sm">
+            <i data-lucide="calendar" class="w-3.5 h-3.5"></i>
+            Book Visit
+        </button>
+    </div>
+
+    <!-- ==========================================
+         SLIDE-OVER SPECIALTY DETAIL DRAWER
+         ========================================== -->
+    <div id="specialty-drawer" class="fixed inset-0 z-50 hidden">
+        <div class="drawer-overlay absolute inset-0 bg-obsidian/45 backdrop-blur-xs opacity-0" onclick="closeSpecialtyDrawer()"></div>
+        <aside class="drawer-panel absolute top-0 right-0 bottom-0 w-full max-w-md bg-ivory shadow-2xl border-l border-stone-200/80 translate-x-full flex flex-col">
+            
+            <div class="p-6 border-b border-stone-200/80 flex items-center justify-between bg-white">
+                <div class="font-mono text-[10px] uppercase tracking-[0.16em] text-botanical">Department Profile</div>
+                <button onclick="closeSpecialtyDrawer()" class="p-2 rounded-full hover:bg-stone-100 text-obsidian transition-colors" aria-label="Close drawer">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="p-6 sm:p-8 overflow-y-auto flex-1 space-y-7">
+                <div>
+                    <div id="drawer-icon" class="w-12 h-12 rounded-2xl bg-botanical-light text-botanical flex items-center justify-center mb-4"></div>
+                    <h3 id="drawer-title" class="font-serif text-3xl text-obsidian leading-tight"></h3>
+                    <p id="drawer-overview" class="text-sm text-sage leading-relaxed mt-3"></p>
+                </div>
+
+                <div class="space-y-3">
+                    <div class="font-mono text-[10px] uppercase tracking-[0.16em] text-obsidian">Key Procedures</div>
+                    <ul id="drawer-procedures" class="space-y-2 text-sm text-sage"></ul>
+                </div>
+
+                <div class="p-5 rounded-2xl bg-white border border-stone-200/80 space-y-3">
+                    <div class="flex items-center justify-between text-xs">
+                        <span class="font-mono uppercase tracking-[0.12em] text-sage">Lead Specialist</span>
+                        <span id="drawer-lead" class="font-semibold text-obsidian"></span>
+                    </div>
+                    <div class="flex items-center justify-between text-xs pt-3 border-t border-stone-200/80">
+                        <span class="font-mono uppercase tracking-[0.12em] text-sage">OPD Timings</span>
+                        <span id="drawer-timings" class="font-mono text-obsidian"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="p-6 bg-white border-t border-stone-200/80">
+                <button id="drawer-book-btn" class="w-full py-3.5 rounded-full bg-obsidian text-white text-sm font-medium hover:bg-botanical transition-colors flex items-center justify-center gap-2">
+                    <span>Book in this Department</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </aside>
+    </div>
+
+    <!-- ==========================================
+         24/7 EMERGENCY DRAWER
+         ========================================== -->
+    <div id="emergency-drawer" class="fixed inset-0 z-50 hidden">
+        <div class="drawer-overlay absolute inset-0 bg-obsidian/50 backdrop-blur-xs opacity-0" onclick="closeEmergencyDrawer()"></div>
+        <aside class="drawer-panel absolute top-0 right-0 bottom-0 w-full max-w-sm bg-obsidian text-white shadow-2xl translate-x-full flex flex-col justify-between p-7">
+            <div class="space-y-6">
+                <div class="flex items-center justify-between">
+                    <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emergency/20 text-red-300 font-mono text-[10px] uppercase tracking-[0.16em]">
+                        <span class="w-2 h-2 rounded-full bg-emergency"></span> Live 24/7 Triage
+                    </span>
+                    <button onclick="closeEmergencyDrawer()" class="p-2 rounded-full hover:bg-white/10 transition-colors" aria-label="Close emergency drawer">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+                <div>
+                    <h3 class="font-serif text-4xl leading-tight">Emergency &<br><em class="italic text-champagne">Trauma Desk</em></h3>
+                    <p class="text-sm text-white/70 mt-3 leading-relaxed">
+                        Immediate ACLS ambulance dispatch and rapid trauma stabilization available every hour of the year.
+                    </p>
+                </div>
+
+                <div class="space-y-3 pt-2">
+                    <a href="tel:08023456789" class="flex items-center justify-between p-4 rounded-2xl bg-emergency text-white hover:bg-red-700 transition-colors">
+                        <div>
+                            <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-white/80">Direct Hotline</div>
+                            <div class="font-mono text-lg font-semibold mt-0.5">080-2345-6789</div>
+                        </div>
+                        <i data-lucide="phone-call" class="w-5 h-5"></i>
+                    </a>
+                    <a href="https://maps.google.com/?q=Rajajinagar+Bengaluru" target="_blank" rel="noopener noreferrer" class="flex items-center justify-between p-4 rounded-2xl bg-white/10 border border-white/10 text-white hover:bg-white/15 transition-colors">
+                        <div>
+                            <div class="font-mono text-[10px] uppercase tracking-[0.14em] text-white/60">Emergency Entrance</div>
+                            <div class="text-sm font-medium mt-0.5">West of Chord Rd, Bengaluru</div>
+                        </div>
+                        <i data-lucide="navigation" class="w-5 h-5 text-champagne"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="pt-6 border-t border-white/10 font-mono text-[10px] uppercase tracking-[0.14em] text-white/50">
+                Arkavathi Hospital • Rapid Response Unit
+            </div>
+        </aside>
+    </div>
+
+    <!-- ==========================================
+         9. INTERACTIVE BOOKING MODAL
+         ========================================== -->
+    <div id="booking-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+        <div class="absolute inset-0 bg-obsidian/55 backdrop-blur-sm" onclick="closeBookingModal()"></div>
+        
+        <div class="relative bg-ivory w-full max-w-lg rounded-[2rem] shadow-2xl border border-stone-200/80 overflow-hidden z-10 max-h-[92vh] overflow-y-auto">
+            
+            <!-- Modal Header -->
+            <div class="px-6 sm:px-8 py-6 bg-white border-b border-stone-200/80 flex items-center justify-between">
+                <div>
+                    <div class="font-mono text-[10px] uppercase tracking-[0.16em] text-botanical">Appointments</div>
+                    <h3 class="font-serif text-2xl sm:text-3xl text-obsidian mt-0.5">Schedule Consultation</h3>
+                </div>
+                <button onclick="closeBookingModal()" class="p-2 rounded-full hover:bg-stone-100 text-obsidian transition-colors" aria-label="Close modal">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Booking Form -->
+            <form id="booking-form" class="p-6 sm:p-8 space-y-5">
+                <div class="grid sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block font-mono text-[10px] uppercase tracking-[0.12em] text-sage mb-1.5">Patient Name *</label>
+                        <input type="text" id="b-name" required placeholder="Full name" class="w-full px-4 py-2.5 rounded-xl bg-white border border-stone-200/90 text-sm focus:outline-none focus:border-botanical">
+                    </div>
+                    <div>
+                        <label class="block font-mono text-[10px] uppercase tracking-[0.12em] text-sage mb-1.5">Phone Number *</label>
+                        <input type="tel" id="b-phone" required pattern="[0-9+\s-]{10,15}" placeholder="+91 98765 43210" class="w-full px-4 py-2.5 rounded-xl bg-white border border-stone-200/90 text-sm focus:outline-none focus:border-botanical">
+                    </div>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block font-mono text-[10px] uppercase tracking-[0.12em] text-sage mb-1.5">Department *</label>
+                        <select id="b-dept" required class="w-full px-4 py-2.5 rounded-xl bg-white border border-stone-200/90 text-sm focus:outline-none focus:border-botanical">
+                            <option value="">Select Department</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block font-mono text-[10px] uppercase tracking-[0.12em] text-sage mb-1.5">Doctor / Package</label>
+                        <input type="text" id="b-selection" placeholder="Any available specialist" class="w-full px-4 py-2.5 rounded-xl bg-white border border-stone-200/90 text-sm focus:outline-none focus:border-botanical">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block font-mono text-[10px] uppercase tracking-[0.12em] text-sage mb-1.5">Preferred Date *</label>
+                    <input type="date" id="b-date" required class="w-full px-4 py-2.5 rounded-xl bg-white border border-stone-200/90 text-sm focus:outline-none focus:border-botanical">
+                </div>
+
+                <div>
+                    <label class="block font-mono text-[10px] uppercase tracking-[0.12em] text-sage mb-2">Preferred Time Slot</label>
+                    <div id="time-slots" class="flex flex-wrap gap-2">
+                        <!-- Rendered via JS -->
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block font-mono text-[10px] uppercase tracking-[0.12em] text-sage mb-1.5">Clinical Notes (Optional)</label>
+                    <textarea id="b-notes" rows="2" placeholder="Symptoms or specific request..." class="w-full px-4 py-2.5 rounded-xl bg-white border border-stone-200/90 text-sm focus:outline-none focus:border-botanical resize-none"></textarea>
+                </div>
+
+                <button type="submit" class="w-full py-3.5 rounded-full bg-obsidian text-white text-sm font-medium hover:bg-botanical transition-colors flex items-center justify-center gap-2 shadow-float">
+                    <span>Confirm Appointment</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </button>
+            </form>
+
+            <!-- Confirmation View -->
+            <div id="booking-confirm" class="hidden p-8 sm:p-10 text-center space-y-5">
+                <div class="w-14 h-14 rounded-full bg-botanical-light text-botanical flex items-center justify-center mx-auto">
+                    <i data-lucide="check" class="w-7 h-7"></i>
+                </div>
+                <div class="space-y-2">
+                    <h4 class="font-serif text-3xl text-obsidian">Reservation Confirmed</h4>
+                    <p class="text-sm text-sage leading-relaxed">
+                        Thank you, <span id="conf-name" class="font-semibold text-obsidian"></span>. Our care concierge will call you shortly to finalize your visit.
+                    </p>
+                </div>
+                <div class="inline-block px-5 py-2.5 rounded-2xl bg-white border border-stone-200/80 font-mono text-base font-semibold text-botanical tracking-wider" id="conf-ref">
+                    ARK-2026-0000
+                </div>
+                <div class="pt-2">
+                    <button onclick="closeBookingModal()" class="px-8 py-3 rounded-full bg-obsidian text-white text-sm font-medium hover:bg-botanical transition-colors">
+                        Done
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         APPLICATION LOGIC
+         ========================================== -->
+    <script>
+        // 1. DATA: SPECIALTIES BENTO
+        const specialties = [
+            {
+                id: 'cardiology',
+                name: 'Cardiology & Heart Care',
+                tag: 'Center 01',
+                icon: 'heart-pulse',
+                span: 'lg:col-span-2',
+                summary: 'Comprehensive non-invasive diagnostics, preventive cardiology, and interventional heart care backed by a dedicated CCU.',
+                procedures: ['2D Echocardiography & Doppler', 'Treadmill Stress Test (TMT)', 'Coronary Angiography & Angioplasty', 'Arrhythmia & Heart Failure Clinic'],
+                lead: 'Dr. Rajesh Kulkarni',
+                timings: 'Mon–Sat · 9:00 AM – 4:00 PM'
+            },
+            {
+                id: 'orthopaedics',
+                name: 'Orthopaedics & Spine',
+                tag: 'Center 02',
+                icon: 'bone',
+                span: 'lg:col-span-2',
+                summary: 'Precision joint replacement, sports injury arthroscopy, trauma reconstruction, and minimally invasive spine care.',
+                procedures: ['Robotic-Assisted Knee & Hip Replacement', 'Arthroscopic Ligament Repair', 'Micro-discectomy & Spine Care', 'Fracture & Trauma Rehabilitation'],
+                lead: 'Dr. Vikramaditya Rao',
+                timings: 'Mon–Sat · 10:00 AM – 5:30 PM'
+            },
+            {
+                id: 'gynaecology',
+                name: 'Obstetrics & Gynaecology',
+                tag: 'Center 03',
+                icon: 'baby',
+                span: 'lg:col-span-1',
+                summary: 'High-risk pregnancy care, gentle delivery suites, and minimally invasive gynaecological surgery.',
+                procedures: ['Normal & Painless Delivery', 'Laparoscopic Fibroid Surgery', 'Antenatal & Postnatal Wellness', 'Fertility Counselling'],
+                lead: 'Dr. Ananya Deshmukh',
+                timings: 'Mon–Sat · 9:30 AM – 6:00 PM'
+            },
+            {
+                id: 'neurology',
+                name: 'Neurology & Stroke Unit',
+                tag: 'Center 04',
+                icon: 'brain',
+                span: 'lg:col-span-1',
+                summary: 'Rapid-response stroke protocol, epilepsy management, migraine therapy, and neuro-rehabilitation.',
+                procedures: ['Acute Stroke Thrombolysis', 'EEG & Nerve Conduction Studies', 'Movement Disorder Clinic', 'Headache & Vertigo Care'],
+                lead: 'Dr. Meera Nair',
+                timings: 'Mon–Fri · 10:30 AM – 4:30 PM'
+            },
+            {
+                id: 'paediatrics',
+                name: 'Paediatrics & NICU',
+                tag: 'Center 05',
+                icon: 'sparkles',
+                span: 'lg:col-span-1',
+                summary: 'Level-III Neonatal Intensive Care Unit and attentive developmental care from newborn through adolescence.',
+                procedures: ['Level-III Neonatal Care', 'Immunization & Well-Baby Clinic', 'Paediatric Asthma & Allergy', 'Growth & Nutrition Tracking'],
+                lead: 'Dr. Karthik Shetty',
+                timings: 'Mon–Sat · 8:30 AM – 5:00 PM'
+            },
+            {
+                id: 'surgery',
+                name: 'General & Laparoscopic Surgery',
+                tag: 'Center 06',
+                icon: 'scissors',
+                span: 'lg:col-span-1',
+                summary: 'Modular laminar OTs supporting key-hole GI, hernia, gallbladder, and endocrine surgical procedures.',
+                procedures: ['Laparoscopic Cholecystectomy', 'Hernia Repair & Mesh Surgery', 'GI & Hepatobiliary Procedures', 'Day-Care Minor Surgeries'],
+                lead: 'Dr. Shalini Hegde',
+                timings: 'Mon–Sat · 11:00 AM – 6:00 PM'
+            },
+            {
+                id: 'nephrology',
+                name: 'Nephrology & Dialysis',
+                tag: 'Center 07',
+                icon: 'droplets',
+                span: 'lg:col-span-2',
+                summary: 'Modern haemodialysis suites, chronic kidney disease management, and preventive renal health clinics.',
+                procedures: ['High-Flux Haemodialysis', 'CKD & Hypertension Clinics', 'Kidney Biopsy & Diagnostics', 'Renal Nutrition Guidance'],
+                lead: 'Dr. Rajesh Kulkarni (Unit)',
+                timings: '24/7 Dialysis · OPD 9 AM – 3 PM'
+            },
+            {
+                id: 'dermatology',
+                name: 'Dermatology & Aesthetics',
+                tag: 'Center 08',
+                icon: 'sun',
+                span: 'lg:col-span-2',
+                summary: 'Clinical dermatology paired with restrained, evidence-based skin and hair restoration therapies.',
+                procedures: ['Clinical Eczema & Acne Care', 'Allergy Patch Testing', 'Medical Trichology', 'Non-Invasive Skin Rejuvenation'],
+                lead: 'Visiting Senior Faculty',
+                timings: 'Tue, Thu, Sat · 11:00 AM – 4:00 PM'
+            }
+        ];
+
+        // 2. DATA: CURATED PHYSICIANS
+        const physicians = [
+            {
+                name: 'Dr. Rajesh Kulkarni',
+                role: 'Chief Cardiologist',
+                dept: 'Cardiology',
+                deptFull: 'Cardiology & Heart Care',
+                creds: 'MD, DM (Cardiology), FACC',
+                exp: '18 Years Exp',
+                opd: 'Mon–Sat · 9:00 AM – 4:00 PM',
+                initials: 'RK'
+            },
+            {
+                name: 'Dr. Ananya Deshmukh',
+                role: 'Sr. Gynaecologist & Obstetrician',
+                dept: 'Gynaecology',
+                deptFull: 'Obstetrics & Gynaecology',
+                creds: 'MBBS, MS (OBG), FICOG',
+                exp: '15 Years Exp',
+                opd: 'Mon–Sat · 9:30 AM – 6:00 PM',
+                initials: 'AD'
+            },
+            {
+                name: 'Dr. Vikramaditya Rao',
+                role: 'Orthopaedic & Joint Replacement Surgeon',
+                dept: 'Orthopaedics',
+                deptFull: 'Orthopaedics & Spine',
+                creds: 'MS (Ortho), Fellowship (Germany)',
+                exp: '16 Years Exp',
+                opd: 'Mon–Sat · 10:00 AM – 5:30 PM',
+                initials: 'VR'
+            },
+            {
+                name: 'Dr. Meera Nair',
+                role: 'Consultant Neurologist',
+                dept: 'Neurology',
+                deptFull: 'Neurology & Stroke Unit',
+                creds: 'MD, DM (Neurology)',
+                exp: '12 Years Exp',
+                opd: 'Mon–Fri · 10:30 AM – 4:30 PM',
+                initials: 'MN'
+            },
+            {
+                name: 'Dr. Karthik Shetty',
+                role: 'Paediatrician & Neonatologist',
+                dept: 'Paediatrics',
+                deptFull: 'Paediatrics & NICU',
+                creds: 'MD (Paediatrics), Fellow NICU',
+                exp: '11 Years Exp',
+                opd: 'Mon–Sat · 8:30 AM – 5:00 PM',
+                initials: 'KS'
+            },
+            {
+                name: 'Dr. Shalini Hegde',
+                role: 'General & Laparoscopic Surgeon',
+                dept: 'General Surgery',
+                deptFull: 'General & Laparoscopic Surgery',
+                creds: 'MS (Gen Surg), FMAS, FIAGES',
+                exp: '14 Years Exp',
+                opd: 'Mon–Sat · 11:00 AM – 6:00 PM',
+                initials: 'SH'
+            }
+        ];
+
+        const timeSlots = ['09:30 AM', '11:00 AM', '02:00 PM', '04:30 PM', '06:15 PM'];
+        let selectedSlot = '04:30 PM';
+        let activeDeptFilter = 'All';
+
+        // 3. RENDER SPECIALTIES BENTO GRID
+        function renderSpecialties() {
+            const grid = document.getElementById('specialties-bento');
+            grid.innerHTML = specialties.map(s => `
+                <button onclick="openSpecialtyDrawer('${s.id}')" 
+                    class="${s.span} text-left bg-white rounded-[1.75rem] p-7 border border-stone-200/80 hover:border-botanical/40 hover:shadow-editorial transition-all duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="flex items-center justify-between mb-6">
+                            <div class="w-11 h-11 rounded-2xl bg-botanical-light text-botanical group-hover:bg-botanical group-hover:text-white transition-colors flex items-center justify-center">
+                                <i data-lucide="${s.icon}" class="w-5 h-5"></i>
+                            </div>
+                            <span class="font-mono text-[10px] uppercase tracking-[0.14em] text-sage">${s.tag}</span>
+                        </div>
+                        <h3 class="font-serif text-2xl sm:text-[1.75rem] text-obsidian leading-tight">${s.name}</h3>
+                        <p class="text-sm text-sage leading-relaxed mt-2.5">${s.summary}</p>
+                    </div>
+                    <div class="mt-6 pt-4 border-t border-stone-200/60 flex items-center justify-between text-xs font-medium text-obsidian">
+                        <span>View Details</span>
+                        <i data-lucide="arrow-up-right" class="w-4 h-4 text-sage group-hover:text-botanical group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+                    </div>
+                </button>
+            `).join('');
+        }
+
+        // 4. SPECIALTY DETAIL DRAWER
+        function openSpecialtyDrawer(id) {
+            const s = specialties.find(item => item.id === id);
+            if (!s) return;
+
+            document.getElementById('drawer-icon').innerHTML = `<i data-lucide="${s.icon}" class="w-6 h-6"></i>`;
+            document.getElementById('drawer-title').textContent = s.name;
+            document.getElementById('drawer-overview').textContent = s.summary;
+            document.getElementById('drawer-procedures').innerHTML = s.procedures.map(p => `
+                <li class="flex items-start gap-2.5">
+                    <i data-lucide="check" class="w-4 h-4 text-botanical shrink-0 mt-0.5"></i>
+                    <span>${p}</span>
+                </li>
+            `).join('');
+            document.getElementById('drawer-lead').textContent = s.lead;
+            document.getElementById('drawer-timings').textContent = s.timings;
+
+            document.getElementById('drawer-book-btn').onclick = () => {
+                closeSpecialtyDrawer();
+                openBookingModal(s.name, s.lead);
+            };
+
+            const drawer = document.getElementById('specialty-drawer');
+            drawer.classList.remove('hidden');
+            requestAnimationFrame(() => {
+                drawer.querySelector('.drawer-overlay').classList.remove('opacity-0');
+                drawer.querySelector('.drawer-panel').classList.remove('translate-x-full');
+            });
+            document.body.style.overflow = 'hidden';
+            lucide.createIcons();
+        }
+
+        function closeSpecialtyDrawer() {
+            const drawer = document.getElementById('specialty-drawer');
+            drawer.querySelector('.drawer-overlay').classList.add('opacity-0');
+            drawer.querySelector('.drawer-panel').classList.add('translate-x-full');
+            setTimeout(() => {
+                drawer.classList.add('hidden');
+                document.body.style.overflow = '';
+            }, 340);
+        }
+
+        // 5. EMERGENCY DRAWER
+        function openEmergencyDrawer() {
+            const drawer = document.getElementById('emergency-drawer');
+            drawer.classList.remove('hidden');
+            requestAnimationFrame(() => {
+                drawer.querySelector('.drawer-overlay').classList.remove('opacity-0');
+                drawer.querySelector('.drawer-panel').classList.remove('translate-x-full');
+            });
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeEmergencyDrawer() {
+            const drawer = document.getElementById('emergency-drawer');
+            drawer.querySelector('.drawer-overlay').classList.add('opacity-0');
+            drawer.querySelector('.drawer-panel').classList.add('translate-x-full');
+            setTimeout(() => {
+                drawer.classList.add('hidden');
+                document.body.style.overflow = '';
+            }, 340);
+        }
+
+        // 6. PHYSICIANS DIRECTORY & FILTERS
+        function renderPhysicianFilters() {
+            const tabs = ['All', 'Cardiology', 'Orthopaedics', 'Gynaecology', 'Paediatrics', 'Neurology', 'General Surgery'];
+            const container = document.getElementById('physician-filters');
+            container.innerHTML = tabs.map(tab => `
+                <button onclick="setPhysicianFilter('${tab}')"
+                    class="px-5 py-2 rounded-full text-xs font-medium whitespace-nowrap transition-all duration-200 border ${activeDeptFilter === tab ? 'bg-obsidian text-white border-obsidian' : 'bg-white text-sage border-stone-200/80 hover:border-obsidian/40 hover:text-obsidian'}">
+                    ${tab}
+                </button>
+            `).join('');
+        }
+
+        function setPhysicianFilter(tab) {
+            activeDeptFilter = tab;
+            renderPhysicianFilters();
+            renderPhysicians();
+            lucide.createIcons();
+        }
+
+        function renderPhysicians() {
+            const grid = document.getElementById('physicians-grid');
+            const list = activeDeptFilter === 'All' ? physicians : physicians.filter(p => p.dept === activeDeptFilter);
+            grid.innerHTML = list.map(p => `
+                <article class="bg-white rounded-[2rem] p-7 border border-stone-200/80 hover:border-botanical/35 hover:shadow-editorial transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-start justify-between gap-4 mb-6">
+                            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-botanical to-obsidian text-white font-serif text-2xl flex items-center justify-center shrink-0">
+                                ${p.initials}
+                            </div>
+                            <span class="font-mono text-[10px] uppercase tracking-[0.12em] px-2.5 py-1 rounded-full bg-champagne-light text-obsidian font-medium">
+                                ${p.exp}
+                            </span>
+                        </div>
+                        <h3 class="font-serif text-2xl text-obsidian leading-tight">${p.name}</h3>
+                        <p class="text-sm font-medium text-botanical mt-1">${p.role}</p>
+                        <p class="text-xs text-sage mt-2">${p.creds}</p>
+                        <div class="mt-4 pt-4 border-t border-stone-200/70 font-mono text-[11px] text-sage flex items-center gap-2">
+                            <i data-lucide="clock" class="w-3.5 h-3.5 text-champagne"></i>
+                            ${p.opd}
+                        </div>
+                    </div>
+                    <button onclick="openBookingModal('${p.deptFull}', '${p.name}')" class="mt-6 w-full py-3 rounded-full bg-ivory border border-stone-200/90 text-obsidian text-xs font-semibold hover:bg-obsidian hover:text-white hover:border-obsidian transition-colors flex items-center justify-center gap-2">
+                        <span>Reserve Slot</span>
+                        <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                    </button>
+                </article>
+            `).join('');
+        }
+
+        // 7. BOOKING MODAL
+        function renderTimeSlots() {
+            const container = document.getElementById('time-slots');
+            container.innerHTML = timeSlots.map(slot => `
+                <button type="button" onclick="selectTimeSlot('${slot}')"
+                    class="px-3.5 py-2 rounded-full font-mono text-[11px] border transition-colors ${selectedSlot === slot ? 'bg-botanical text-white border-botanical' : 'bg-white text-sage border-stone-200/90 hover:border-botanical/50'}">
+                    ${slot}
+                </button>
+            `).join('');
+        }
+
+        function selectTimeSlot(slot) {
+            selectedSlot = slot;
+            renderTimeSlots();
+        }
+
+        function populateBookingDepartments() {
+            const select = document.getElementById('b-dept');
+            const options = [...specialties.map(s => s.name), 'Health Package'];
+            options.forEach(opt => {
+                const el = document.createElement('option');
+                el.value = opt;
+                el.textContent = opt;
+                select.appendChild(el);
+            });
+            const today = new Date().toISOString().split('T')[0];
+            const dateInput = document.getElementById('b-date');
+            dateInput.min = today;
+            dateInput.value = today;
+        }
+
+        function openBookingModal(dept = '', selection = '') {
+            const modal = document.getElementById('booking-modal');
+            document.getElementById('booking-form').classList.remove('hidden');
+            document.getElementById('booking-confirm').classList.add('hidden');
+            if (dept) document.getElementById('b-dept').value = dept;
+            if (selection) document.getElementById('b-selection').value = selection;
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+            lucide.createIcons();
+        }
+
+        function closeBookingModal() {
+            const modal = document.getElementById('booking-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = '';
+        }
+
+        document.getElementById('booking-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('b-name').value.trim();
+            const ref = 'ARK-2026-' + Math.floor(1000 + Math.random() * 9000);
+            document.getElementById('conf-name').textContent = name || 'Guest';
+            document.getElementById('conf-ref').textContent = ref;
+            document.getElementById('booking-form').classList.add('hidden');
+            document.getElementById('booking-confirm').classList.remove('hidden');
+            this.reset();
+            lucide.createIcons();
+        });
+
+        // 8. MOBILE MENU & CONDENSING NAV ON SCROLL
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        mobileBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+        document.querySelectorAll('.mobile-nav-link').forEach(a => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+        window.addEventListener('scroll', () => {
+            const pill = document.getElementById('nav-pill');
+            if (window.scrollY > 40) {
+                pill.classList.add('h-14', 'shadow-float');
+                pill.classList.remove('h-16');
+            } else {
+                pill.classList.add('h-16');
+                pill.classList.remove('h-14', 'shadow-float');
+            }
+        });
+
+        // 9. SCROLL REVEAL OBSERVER
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.1 });
+
+        // 10. INIT
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('year').textContent = new Date().getFullYear();
+            renderSpecialties();
+            renderPhysicianFilters();
+            renderPhysicians();
+            renderTimeSlots();
+            populateBookingDepartments();
+            lucide.createIcons();
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        });
+    </script>
+</body>
+</html>
